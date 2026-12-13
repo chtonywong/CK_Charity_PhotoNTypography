@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK Charity Foundation Limited</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Anime.js & Three.js CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#2c5e50',   /* Deep Forest Green */
+                            secondary: '#3d7a69', /* Medium Sage Green */
+                            accent: '#519482',    /* Soft Emerald Accent */
+                            light: '#f2f7f5',     /* Very Light Mint/Green Background */
+                            dark: '#1b3b32'       /* Dark Pine Green */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans TC -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom subtle scrollbar for Initiatives text container */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(110, 231, 183, 0.45);
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(110, 231, 183, 0.75);
+        }
+
+        /* Section 1: Diagonal Slanted Picture Panels & Vertical Opposing Slide Animation */
+        .hero-panel {
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        @media (max-width: 768px) {
+            .hero-panel {
+                clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+            }
+        }
+
+        @keyframes slideDownLoop {
+            0% {
+                transform: translateY(0%);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @keyframes slideUpLoop {
+            0% {
+                transform: translateY(-50%);
+            }
+
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        .animate-track-down {
+            animation: slideDownLoop 28s linear infinite;
+        }
+
+        .animate-track-up {
+            animation: slideUpLoop 32s linear infinite;
+        }
+
+        .hero-slider-wrapper:hover .animate-track-down,
+        .hero-slider-wrapper:hover .animate-track-up {
+            animation-play-state: paused;
+        }
+
+        /* Section 2: Sticky Expanding Picture Showcase */
+        .bg-expand-card {
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bg-desc-box {
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Section 4: Smooth Gradient Mask between Text and 3D Canvas */
+        .canvas-blur-blend {
+            mask-image: linear-gradient(to right, transparent 0%, black 18%, black 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 100%);
+        }
+
+        @media (max-width: 1023px) {
+            .canvas-blur-blend {
+                mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+            }
+        }
+
+        /* Section 5: Diagonal Arrow Sweep Transition */
+        .arrow-divider-clip {
+            clip-path: polygon(0 65%, 100% 0%, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+
+<body id="app-body" class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="#home" class="flex items-center">
+                    <img src="/RC-Logo-Brown.png" alt="CK Charity Foundation Logo" class="h-16 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/220x80/2c5e50/ffffff?text=CK+Charity';">
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-700">
+                    <a href="#home" class="hover:text-brand-primary transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="hover:text-brand-primary transition-colors" data-i18n="nav_about">About
+                        Us</a>
+                    <a href="#mission" class="hover:text-brand-primary transition-colors"
+                        data-i18n="nav_mission">Mission</a>
+                    <a href="#initiatives" class="hover:text-brand-primary transition-colors"
+                        data-i18n="nav_initiatives">Initiatives</a>
+                    <a href="#contact"
+                        class="px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-dark text-white font-medium transition-colors shadow-sm"
+                        data-i18n="nav_contact">Work With Us</a>
+                </nav>
+
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()"
+                    class="px-3.5 py-1.5 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-light text-xs font-semibold transition-colors flex items-center space-x-1">
+                    <span id="lang-btn-text">中文</span>
+                </button>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 bg-white border-b border-emerald-100">
+            <a href="#home"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_home">Home</a>
+            <a href="#about"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_about">About Us</a>
+            <a href="#mission"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_mission">Mission</a>
+            <a href="#initiatives"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_initiatives">Initiatives</a>
+            <a href="#contact"
+                class="mobile-link block px-3 py-2 rounded-md bg-brand-primary text-white font-medium text-center"
+                data-i18n="nav_contact">Work With Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================================= -->
+        <!-- SECTION 1: HERO WITH DIAGONAL OPPOSING PICTURE SLIDERS    -->
+        <!-- ========================================================= -->
+        <section id="home"
+            class="scroll-mt-20 relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-brand-dark py-16 lg:py-24">
+            <!-- 4 Diagonal Slanted Picture Columns Sliding Up & Down (Relevant Charity Symbolism & Hong Kong Scenery, No People) -->
+            <div
+                class="hero-slider-wrapper absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 px-2 opacity-65 pointer-events-auto">
+                <!-- Column 1: Slide Down (Hong Kong Harbor, Charity Donation Boxes, Guiding Lighthouse) -->
+                <div class="hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-down flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Victoria Harbour Skyline" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/6995247/pexels-photo-6995247.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Charity Food and Supply Donation Boxes" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Warm Glowing Lanterns of Hope" class="w-full h-72 object-cover rounded-lg">
+                        <!-- Duplicate for seamless loop -->
+                        <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Victoria Harbour Skyline" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/6995247/pexels-photo-6995247.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Charity Food and Supply Donation Boxes" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/3278215/pexels-photo-3278215.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Warm Glowing Lanterns of Hope" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 2: Slide Up (Nurturing Sprout, Wooden Heart of Compassion, Open Books for Education) -->
+                <div class="hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-up flex flex-col gap-4">
+                        <img src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Nurturing Young Sprout in Soil" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/1028741/pexels-photo-1028741.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Symbol of Love and Compassion" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Books Symbolizing Educational Empowerment" class="w-full h-72 object-cover rounded-lg">
+                        <!-- Duplicate for seamless loop -->
+                        <img src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Nurturing Young Sprout in Soil" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/1028741/pexels-photo-1028741.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Symbol of Love and Compassion" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Books Symbolizing Educational Empowerment" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 3: Slide Down (Bridge Connecting Communities, Savings Jar for Financial Literacy, Hong Kong Skyline) -->
+                <div class="hidden md:block hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-down flex flex-col gap-4">
+                        <img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Bridge Connecting Across Water" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/3943716/pexels-photo-3943716.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Savings Jar and Plant Growth for Financial Stewardship"
+                            class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Harbor Sunset" class="w-full h-72 object-cover rounded-lg">
+                        <!-- Duplicate for seamless loop -->
+                        <img src="https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Bridge Connecting Across Water" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/3943716/pexels-photo-3943716.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Savings Jar and Plant Growth for Financial Stewardship"
+                            class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Harbor Sunset" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 4: Slide Up (Community Care Parcels, Sunrise Over Hills, Warm Candlelight) -->
+                <div class="hidden md:block hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-up flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1776057441567-ac16f7b9dd6f?q=80&w=1339&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Packed Relief and Charity Care Supplies" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+                            alt="Golden Sunrise Symbolizing New Hope" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/268415/pexels-photo-268415.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Peaceful Green Park Pathway for Healthy Ageing"
+                            class="w-full h-72 object-cover rounded-lg">
+                        <!-- Duplicate for seamless loop -->
+                        <img src="https://images.unsplash.com/photo-1776057441567-ac16f7b9dd6f?q=80&w=1339&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Packed Relief and Charity Care Supplies" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+                            alt="Golden Sunrise Symbolizing New Hope" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.pexels.com/photos/268415/pexels-photo-268415.jpeg?auto=compress&cs=tinysrgb&w=800"
+                            alt="Peaceful Green Park Pathway for Healthy Ageing"
+                            class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dark Vignette Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/50 pointer-events-none"></div>
+
+            <!-- Frosted Blurred Glass Container Overlaying the Picture Sliders (Draft Page 1) -->
+            <div class="hero-content-box relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div
+                    class="bg-brand-dark/70 backdrop-blur-xl border border-white/20 rounded-3xl p-8 sm:p-12 lg:p-14 text-center text-white shadow-2xl">
+                    <span
+                        class="hero-stagger inline-block py-1.5 px-4 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-semibold tracking-wider uppercase mb-5 border border-emerald-400/30"
+                        data-i18n="hero_badge">Faith-Driven Compassion</span>
+
+                    <!-- Box 1: Headline -->
+                    <h1 class="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight"
+                        data-i18n="hero_title">Serving Hong Kong with Love and Purpose.</h1>
+
+                    <!-- Box 2: Introductory Paragraph -->
+                    <p class="hero-stagger text-base sm:text-xl font-medium text-emerald-50 max-w-2xl mx-auto mb-8 leading-relaxed"
+                        data-i18n="hero_desc">We are a group of Hong Kongers who have been deeply blessed by this city.
+                        Having lived and worked here for years, we believe it is time to give back. Rooted in the
+                        teachings of Christ, we seek to deliver a message of love through practical service—empowering
+                        the vulnerable, serving our seniors, and building a more cohesive community.</p>
+
+                    <!-- Scripture Box -->
+                    <div
+                        class="hero-stagger bg-white/10 border border-white/15 rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto mb-8">
+                        <p class="italic font-medium text-emerald-100 text-base sm:text-lg mb-1.5"
+                            data-i18n="hero_verse">"Truly I tell you, whatever you did for one of the least of these
+                            brothers and sisters of mine, you did for me."</p>
+                        <span class="text-xs sm:text-sm uppercase tracking-widest text-emerald-300 font-bold"
+                            data-i18n="hero_verse_ref">— Matthew 25:40</span>
+                    </div>
+
+                    <div class="hero-stagger flex flex-wrap justify-center gap-4">
+                        <a href="#about"
+                            class="px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all shadow-lg"
+                            data-i18n="btn_explore">Learn about our story</a>
+                        <a href="#contact"
+                            class="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition-all border border-white/25"
+                            data-i18n="btn_join">Join our mission</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: ABOUT US / FOUNDERS (SPLIT & EXPANDING SCROLL) -->
+        <!-- ========================================================= -->
+        <section id="about" class="scroll-mt-20 py-20 lg:py-28 bg-white border-b border-emerald-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Reorganized Top Header: Title Left (Box 3) & Intro Right -->
+                <div class="grid lg:grid-cols-12 gap-8 items-start pb-12 mb-12 border-b border-emerald-100">
+                    <div class="lg:col-span-5">
+                        <span
+                            class="text-brand-primary font-bold text-xs sm:text-sm uppercase tracking-widest block mb-2"
+                            data-i18n="about_badge">Gratitude & Expertise</span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-brand-dark leading-tight"
+                            data-i18n="about_title">Our Story & Founders</h2>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-slate-700 font-medium text-base sm:text-xl leading-relaxed"
+                            data-i18n="about_subtitle">CK Charity Foundation was born out of gratitude. Our founders
+                            have spent decades living and working in Hong Kong, benefiting enormously from the
+                            stability, opportunities, and community this city offers. We believe that success is not
+                            just about what we accumulate, but what we give back.</p>
+                        <p class="text-brand-primary italic font-semibold text-base sm:text-lg"
+                            data-i18n="about_footer">We are not just professionals; we are neighbours, friends, and
+                            followers of Christ who believe that faith without works is empty. We are here to serve.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Scroll-Driven Expanding Visual Showcase (Draft Pages 2 & 3) -->
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Sticky Background Navigation Tabs -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3 z-20">
+                        <button onclick="focusBackgroundCard(0)" id="bg-nav-0"
+                            class="w-full text-left p-5 rounded-2xl border-2 border-brand-primary bg-brand-light shadow-sm transition-all flex items-center justify-between">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-brand-primary block mb-1">01</span>
+                                <span class="text-lg font-bold text-brand-dark" data-i18n="about_card1_title">Financial
+                                    Background</span>
+                            </div>
+                            <span class="text-2xl">💼</span>
+                        </button>
+                        <button onclick="focusBackgroundCard(1)" id="bg-nav-1"
+                            class="w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-brand-light/50 transition-all flex items-center justify-between opacity-75">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">02</span>
+                                <span class="text-lg font-bold text-slate-700" data-i18n="about_card2_title">Education
+                                    Background</span>
+                            </div>
+                            <span class="text-2xl">📚</span>
+                        </button>
+                        <button onclick="focusBackgroundCard(2)" id="bg-nav-2"
+                            class="w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-brand-light/50 transition-all flex items-center justify-between opacity-75">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">03</span>
+                                <span class="text-lg font-bold text-slate-700" data-i18n="about_card3_title">Dental &
+                                    Healthcare Background</span>
+                            </div>
+                            <span class="text-2xl">🏥</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Column: Vertical Scrolling Picture Panels that Expand & Reveal Bottom-Left Description -->
+                    <div class="lg:col-span-8 space-y-8" id="bg-cards-container">
+                        <!-- Card 1 (Box 4: Financial Literacy Notebook & Calculator) -->
+                        <div data-bg-index="0"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.pexels.com/photos/5466798/pexels-photo-5466798.jpeg"
+                                alt="Financial Literacy Budget & Planning"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (4) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">01</span>
+                                    <h3 class="text-xl font-extrabold text-brand-dark" data-i18n="about_card1_title">
+                                        Financial Background</h3>
+                                </div>
+                                <p class="text-slate-700 font-medium text-base leading-relaxed"
+                                    data-i18n="about_card1_desc">We understand the power of financial literacy and the
+                                    trap of financial insecurity.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (Box 5: Stacked Books & Learning Beyond Textbooks) -->
+                        <div data-bg-index="1"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.pexels.com/photos/6802965/pexels-photo-6802965.jpeg"
+                                alt="Books and Lifelong Education"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (5) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">02</span>
+                                    <h3 class="text-xl font-extrabold text-brand-dark" data-i18n="about_card2_title">
+                                        Education Background</h3>
+                                </div>
+                                <p class="text-slate-700 font-medium text-base leading-relaxed"
+                                    data-i18n="about_card2_desc">We know how transformative learning can be, especially
+                                    when it goes beyond textbooks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 (Box 6: Dental & Healthcare Objects) -->
+                        <div data-bg-index="2"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+                                alt="Dental and Healthcare Equipment"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (6) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">03</span>
+                                    <h3 class="text-xl font-extrabold text-brand-dark" data-i18n="about_card3_title">
+                                        Dental & Healthcare Background</h3>
+                                </div>
+                                <p class="text-slate-700 font-medium text-base leading-relaxed"
+                                    data-i18n="about_card3_desc">We recognize the critical link between health, dignity,
+                                    and quality of life.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: MISSION (ENLARGING CONTAINER & 4 CORNER CARDS) -->
+        <!-- ========================================================= -->
+        <section id="mission" class="scroll-mt-20 py-20 lg:py-28 bg-brand-light/70 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Enlarging Container Box (Draft Pages 4 & 5) -->
+                <div id="mission-enlarge-box"
+                    class="bg-brand-dark rounded-[2.5rem] p-6 sm:p-10 lg:p-14 shadow-2xl border border-emerald-800/60 transition-transform duration-700">
+
+                    <!-- 3x3 Responsive Matrix: Mission Text Box ordered FIRST on mobile, Center on Desktop -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+                        <!-- Middle Centerpiece: Blurred Glass Mission Box (Order 1 on mobile/tablet, Order 3 on lg desktop) -->
+                        <div class="order-1 md:col-span-2 lg:order-3 lg:col-span-3 my-1 lg:my-2">
+                            <div
+                                class="bg-white/10 backdrop-blur-xl border border-white/25 rounded-3xl p-7 sm:p-10 text-center text-white shadow-2xl max-w-3xl mx-auto">
+                                <span
+                                    class="text-emerald-300 font-bold text-xs sm:text-sm uppercase tracking-widest block mb-2"
+                                    data-i18n="mission_badge">Our Core Purpose</span>
+                                <h2 class="text-3xl sm:text-5xl font-extrabold mb-4 tracking-tight"
+                                    data-i18n="mission_title">Our Mission</h2>
+                                <p class="text-emerald-50 font-medium text-base sm:text-xl leading-relaxed"
+                                    data-i18n="mission_desc">Our mission is to embody the love of Christ by addressing
+                                    both the practical and spiritual needs of Hong Kong’s marginalized and aging
+                                    populations.</p>
+                            </div>
+                        </div>
+
+                        <!-- Top-Left Corner: Keypoint 1 (Order 2 on mobile, Order 1 on lg desktop) -->
+                        <div
+                            class="order-2 lg:order-1 mission-corner-card relative rounded-2xl overflow-hidden min-h-[240px] sm:min-h-[250px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.pexels.com/photos/5244311/pexels-photo-5244311.jpeg"
+                                alt="Deliver Love in Action"
+                                class="absolute inset-0 w-full h-full object-cover object-bottom transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/65 to-brand-dark/25">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/35 text-emerald-200 text-xs font-extrabold mb-2">01</span>
+                                <h3 class="text-xl font-extrabold mb-1.5" data-i18n="mission_item1_t">Deliver Love in
+                                    Action</h3>
+                                <p class="text-emerald-50/95 font-medium text-sm sm:text-base leading-relaxed"
+                                    data-i18n="mission_item1_d">To show compassion not just in words, but through
+                                    tangible support and service.</p>
+                            </div>
+                        </div>
+
+                        <!-- Top-Center Spacer on Desktop (Order 2 on lg desktop) -->
+                        <div class="hidden lg:flex lg:order-2 items-center justify-center p-4">
+                            <div data-i18n="mission_spacer_1"
+                                class="w-full h-full rounded-2xl border border-dashed border-emerald-500/35 flex items-center justify-center text-emerald-200/75 text-lg uppercase tracking-widest font-bold text-center px-4">
+                                Faith • Hope • Love
+                            </div>
+                        </div>
+
+                        <!-- Top-Right Corner: Keypoint 2 (Order 3 on mobile, Order 2 on lg desktop) -->
+                        <div
+                            class="order-3 lg:order-2 mission-corner-card relative rounded-2xl overflow-hidden min-h-[240px] sm:min-h-[250px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.pexels.com/photos/6975093/pexels-photo-6975093.jpeg"
+                                alt="Empower the Vulnerable"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/65 to-brand-dark/25">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/35 text-emerald-200 text-xs font-extrabold mb-2">02</span>
+                                <h3 class="text-xl font-extrabold mb-1.5" data-i18n="mission_item2_t">Empower the
+                                    Vulnerable</h3>
+                                <p class="text-emerald-50/95 font-medium text-sm sm:text-base leading-relaxed"
+                                    data-i18n="mission_item2_d">To equip individuals with knowledge and resources to
+                                    improve their lives.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Left Corner: Keypoint 3 (Order 4) -->
+                        <div
+                            class="order-4 mission-corner-card relative rounded-2xl overflow-hidden min-h-[240px] sm:min-h-[250px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.pexels.com/photos/9227261/pexels-photo-9227261.jpeg"
+                                alt="Bridge Gaps"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/65 to-brand-dark/25">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/35 text-emerald-200 text-xs font-extrabold mb-2">03</span>
+                                <h3 class="text-xl font-extrabold mb-1.5" data-i18n="mission_item3_t">Bridge Gaps</h3>
+                                <p class="text-emerald-50/95 font-medium text-sm sm:text-base leading-relaxed"
+                                    data-i18n="mission_item3_d">To use our professional expertise to fill gaps left by
+                                    conventional social services.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Center Spacer on Desktop (Order 5) -->
+                        <div class="hidden lg:flex lg:order-5 items-center justify-center p-4">
+                            <div data-i18n="mission_spacer_2"
+                                class="w-full h-full rounded-2xl border border-dashed border-emerald-500/35 flex items-center justify-center text-emerald-200/75 text-lg uppercase tracking-widest font-bold text-center px-4">
+                                Serving Hong Kong
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Right Corner: Keypoint 4 (Order 6) -->
+                        <div
+                            class="order-6 mission-corner-card relative rounded-2xl overflow-hidden min-h-[240px] sm:min-h-[250px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.pexels.com/photos/4763942/pexels-photo-4763942.jpeg"
+                                alt="Create Impact"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/65 to-brand-dark/25">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/35 text-emerald-200 text-xs font-extrabold mb-2">04</span>
+                                <h3 class="text-xl font-extrabold mb-1.5" data-i18n="mission_item4_t">Create Impact</h3>
+                                <p class="text-emerald-50/95 font-medium text-sm sm:text-base leading-relaxed"
+                                    data-i18n="mission_item4_d">To give people hope and see positive, measurable change
+                                    in individuals and, ultimately, in society.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: INITIATIVES WITH INTERACTIVE 3D ENVIRONMENTS   -->
+        <!-- ========================================================= -->
+        <section id="initiatives" class="scroll-mt-20 py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand-primary font-semibold text-sm uppercase tracking-wider block mb-2"
+                        data-i18n="init_badge">Core Focus Areas</span>
+                    <h2 class="text-3xl font-bold text-brand-dark sm:text-4xl mb-4 tracking-tight"
+                        data-i18n="init_heading">What We Do</h2>
+                    <p class="text-slate-600 text-lg" data-i18n="init_subheading">We focus on three areas where our
+                        professional experience and faith-inspired commitment can help people build more secure,
+                        dignified futures.</p>
+                </div>
+
+                <!-- 3 Pillars Overview -->
+                <div class="grid md:grid-cols-3 gap-6 mb-10">
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_1_t">
+                            Nurturing hope</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_1_d">We work alongside
+                            people facing disadvantages, helping them overcome practical barriers and pursue meaningful
+                            goals.</p>
+                    </div>
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_2_t">
+                            Upholding dignity</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_2_d">We promote healthy
+                            ageing, helping individuals and families find information, support, and opportunities to
+                            make informed choices.</p>
+                    </div>
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_3_t">
+                            Equipping the next generation</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_3_d">We help young people
+                            build practical financial skills so they can make informed decisions and plan for the
+                            future.</p>
+                    </div>
+                </div>
+
+                <!-- Call to Action Links -->
+                <div
+                    class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-sm font-medium text-brand-dark mb-12 bg-emerald-50/80 py-3.5 px-6 rounded-2xl border border-emerald-100 max-w-3xl mx-auto text-center">
+                    <a href="#contact"
+                        class="hover:text-brand-primary underline decoration-emerald-400 underline-offset-4 transition-colors"
+                        data-i18n="init_cta_1">Know someone who could use a helping hand to pursue a goal? Contact
+                        us.</a>
+                    <span class="hidden sm:inline text-emerald-300">|</span>
+                    <a href="#contact"
+                        class="hover:text-brand-primary underline decoration-emerald-400 underline-offset-4 transition-colors"
+                        data-i18n="init_cta_2">Want to support this work? Partner with us.</a>
+                </div>
+
+                <!-- Initiative Switcher Tabs -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="switchInitiative(0)" id="tab-0"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-primary text-white shadow-md">1.
+                        <span data-i18n="tab_1">Nurturing Hope</span></button>
+                    <button onclick="switchInitiative(1)" id="tab-1"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-50 text-slate-700 hover:bg-emerald-100">2.
+                        <span data-i18n="tab_2">Upholding Dignity</span></button>
+                    <button onclick="switchInitiative(2)" id="tab-2"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-50 text-slate-700 hover:bg-emerald-100">3.
+                        <span data-i18n="tab_3">Equipping the Next Generation</span></button>
+                </div>
+
+                <!-- Split Card: Left Scrollable Text Details + Blurred Transition + Right Responsive 3D Environment -->
+                <div
+                    class="bg-brand-dark rounded-3xl overflow-hidden text-white shadow-2xl w-full max-w-6xl mx-auto border border-emerald-800/60">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+                        <!-- Left Text Details Column with Scroll Box for Mobile & Long Descriptions -->
+                        <div
+                            class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center relative z-10 bg-brand-dark min-w-0">
+                            <div id="initiative-info"
+                                class="custom-scrollbar max-h-[320px] sm:max-h-[370px] lg:max-h-[440px] overflow-y-auto pr-2 sm:pr-4 space-y-4 break-words">
+                                <h3 id="init-title"
+                                    class="text-2xl sm:text-3xl font-extrabold text-emerald-300 leading-snug">1.
+                                    Nurturing Hope: Helping People Move Forward</h3>
+                                <p id="init-desc"
+                                    class="text-emerald-50/95 font-medium leading-relaxed text-base sm:text-lg whitespace-pre-line">
+                                    “Every dream deserves a chance; every person deserves a hope”. A person’s goals can
+                                    be held back by a lack of resources, guidance, or opportunity—not a lack of ability
+                                    or determination.</p>
+                                <p id="init-list-intro" class="text-emerald-200 font-bold text-base sm:text-lg pt-1">Our
+                                    work may include:</p>
+                                <ul id="init-list" class="space-y-3 text-emerald-50/95 font-medium text-base pb-2">
+                                    <li class="flex items-start space-x-3"><span
+                                            class="text-emerald-400 font-bold mt-0.5">•</span><span>Supporting people
+                                            who face financial or social barriers.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-300/75 lg:hidden">
+                                <span data-i18n="scroll_hint">↕ Scroll inside box to read full details</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Interactive 3D Environment with Soft Blurred Edge Transition -->
+                        <div
+                            class="lg:col-span-6 relative h-[320px] sm:h-[380px] lg:h-auto lg:min-h-[480px] w-full bg-emerald-950/60 flex flex-col overflow-hidden">
+                            <!-- Soft Blurred Gradient Bridge between Text & 3D Scene -->
+                            <div
+                                class="hidden lg:block absolute inset-y-0 -left-8 w-16 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent backdrop-blur-sm z-20 pointer-events-none">
+                            </div>
+                            <div
+                                class="lg:hidden absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-brand-dark to-transparent z-20 pointer-events-none">
+                            </div>
+
+                            <!-- Three.js Canvas Container -->
+                            <div id="three-canvas-container"
+                                class="w-full h-full flex-1 cursor-grab active:cursor-grabbing relative"></div>
+
+                            <!-- Interactive Scene Label & Drag Instruction -->
+                            <div
+                                class="absolute bottom-3 right-3 left-3 sm:bottom-4 sm:right-4 sm:left-4 flex items-center justify-between gap-2 bg-brand-dark/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 text-xs text-emerald-200 z-20 pointer-events-none">
+                                <span id="scene-3d-label" class="font-bold truncate">3D Environment: Hands Holding Earth
+                                    (Nurturing Hope)</span>
+                                <span class="opacity-85 font-medium whitespace-nowrap" data-i18n="drag_3d">Drag to
+                                    rotate</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: PARTNER WITH US (ARROW TRANSITION & LANDSCAPE) -->
+        <!-- ========================================================= -->
+        <div class="relative bg-white pt-8">
+            <!-- Diagonal Arrow Transition Sweep (Draft Page 8) -->
+            <div class="relative h-24 sm:h-32 w-full overflow-hidden">
+                <div class="arrow-divider-clip absolute inset-0 bg-brand-light"></div>
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 120"
+                    preserveAspectRatio="none">
+                    <path d="M0,85 L1380,12" stroke="#2c5e50" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+                    <polygon points="1380,4 1405,10 1384,22" fill="#2c5e50" />
+                </svg>
+            </div>
+        </div>
+
+        <section id="contact" class="scroll-mt-20 pb-24 pt-8 bg-brand-light relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest block mb-2"
+                        data-i18n="partner_badge">Join Our Journey</span>
+                    <h2 class="text-3xl font-bold text-brand-dark sm:text-4xl mb-4" data-i18n="contact_title">Partner
+                        with Us</h2>
+                    <p class="text-slate-600 text-lg" data-i18n="contact_subtitle">We cannot do this alone. Whether you
+                        are an individual looking to volunteer, a professional with expertise to share, or an
+                        organization seeking a partner—we would love to hear from you.</p>
+                </div>
+
+                <!-- Landscape Showcase Banner with 3 Keypoints Overlaid (Draft Page 8) -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-emerald-200 mb-14">
+                    <!-- Community Landscape Backdrop (Hong Kong Scenic Skyline) -->
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=1600&q=80"
+                            alt="Hong Kong Harbor Landscape" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/75 to-brand-dark/90 backdrop-blur-[2px]">
+                        </div>
+                    </div>
+
+                    <!-- 3 Keypoint Cards Positioned Across the Landscape -->
+                    <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid md:grid-cols-3 gap-6 lg:gap-8">
+                        <!-- Keypoint 12: Volunteer -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    🙋‍♂️</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_vol_t">Volunteer</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_vol_d">We need
+                                    hands and hearts. Whether you can teach a financial class, visit a senior, or help
+                                    with administrative tasks, your time is valuable.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_vol">Get Involved</span>
+                        </div>
+
+                        <!-- Keypoint 13: Partner -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    🤝</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_partner_t">Partner
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_partner_d">We are
+                                    looking for partnerships with churches and faith-based groups, relevant charity
+                                    institutions, educational institutions, and corporations with CSR goals.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_partner">Collaborate</span>
+                        </div>
+
+                        <!-- Keypoint 14: Donate -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    💝</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_donate_t">Donate</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_donate_d">Your
+                                    financial support allows us to run our programs, purchase supplies and reach those
+                                    in need.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_donate">Give Hope</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Contact Card (Telephone removed per previous requirement) -->
+                <div
+                    class="bg-brand-primary text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-xl">
+                    <h3 class="text-2xl font-bold mb-3" data-i18n="touch_title">Contact Us</h3>
+                    <p class="text-emerald-100 mb-6" data-i18n="touch_desc">Get in touch with CK Charity Foundation
+                        Limited to get involved or support our cause.</p>
+                    <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                        <a href="mailto:info@ckcharity.org.hk"
+                            class="bg-white/15 hover:bg-white/25 transition-colors px-7 py-3.5 rounded-xl border border-white/20 flex items-center space-x-2">
+                            <span>✉️</span>
+                            <span>Email: info@ckcharity.org.hk</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark text-emerald-100/70 py-12 border-t border-emerald-900 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p data-i18n="footer_copy">&copy; 2026 CK Charity Foundation Limited. All rights reserved.</p>
+            <p class="text-xs sm:text-sm text-emerald-100/60" data-i18n="footer_tax">C K Charity Foundation Limited is
+                exempt from tax under section 88 of the Inland Revenue Ordinance (No: 91/18263)</p>
+            <p class="text-xs text-emerald-100/50 pt-1" data-i18n="footer_credits">Photography sourced from open-source
+                platforms Unsplash, and Pexels platform used for website usage only.</p>
+        </div>
+    </footer>
+
+    <script src="CK_logic.js"></script>
+</body>
+
+</html>
